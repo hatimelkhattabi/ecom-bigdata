@@ -1,2 +1,34 @@
+# Datasets
 data/*.xlsx
 data/*.zip
+data/country-codes.csv
+
+# Données générées par PySpark
+data/clean/
+data/gold/
+data/benchmark/
+
+# Modèles Machine Learning
+models/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Configuration locale
+.env
+.vscode/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
