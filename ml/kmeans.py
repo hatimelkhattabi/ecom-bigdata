@@ -5,6 +5,9 @@ from pyspark.sql import functions as F
 
 def train_kmeans(df, k=4):
 
+    # Stabiliser l'ordre des données
+    df = df.repartition(1).sortWithinPartitions("customer_id")
+
     # Regrouper les variables RFM
     assembler = VectorAssembler(
         inputCols=["recency", "frequency", "monetary"],
@@ -33,7 +36,6 @@ def train_kmeans(df, k=4):
     )
 
     model = kmeans.fit(data)
-
     predictions = model.transform(data)
 
     return model, scaler_model, predictions
