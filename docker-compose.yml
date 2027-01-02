@@ -119,6 +119,37 @@ services:
           --if-not-exists
 
     restart: "no"
+      # =========================
+  # APACHE SPARK
+  # =========================
+  spark:
+    image: apache/spark:3.5.6-scala2.12-java17-python3-ubuntu
+    hostname: spark
+
+    depends_on:
+      kafka:
+        condition: service_healthy
+      minio:
+        condition: service_started
+
+    environment:
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+      MINIO_BUCKET: ecommerce-datalake
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PYSPARK_PYTHON: python3
+
+    volumes:
+      - ./ingestion:/opt/spark/ingestion
+      - ./processing:/opt/spark/processing
+      - ./ml:/opt/spark/ml
+
+    ports:
+      - "127.0.0.1:14040:4040"
+
+    entrypoint: ["/bin/bash", "-c"]
+    command: ["sleep infinity"]
 # =========================
 # VOLUMES
 # =========================
