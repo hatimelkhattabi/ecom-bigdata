@@ -32,3 +32,6 @@ derby.log
 # Fichiers système
 .DS_Store
 Thumbs.db
+
+
+runs/
